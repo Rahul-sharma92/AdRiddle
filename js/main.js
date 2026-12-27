@@ -1,97 +1,41 @@
-(function ($) {
-    "use strict";
-
-    // Spinner
-    var spinner = function () {
-        setTimeout(function () {
-            if ($('#spinner').length > 0) {
-                $('#spinner').removeClass('show');
-            }
-        }, 1);
+// Show the back to top button once the visitor has scrolled down
+(function () {
+    const button = document.querySelector('.back-to-top');
+    const update = function () {
+        button.classList.toggle('show', window.scrollY > 600);
     };
-    spinner();
-    
-    
-    // Initiate the wowjs
-    new WOW().init();
+
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+
+    button.addEventListener('click', function (event) {
+        event.preventDefault();
+        window.scrollTo({ top: 0 });
+    });
+})();
 
 
-    // Sticky Navbar
-    $(window).scroll(function () {
-        if ($(this).scrollTop() > 300) {
-            $('.sticky-top').addClass('shadow-sm').css('top', '0px');
-        } else {
-            $('.sticky-top').removeClass('shadow-sm').css('top', '-100px');
+// Close the phone menu after tapping a link to a section of the same page
+document.querySelectorAll('a[href^="#"]:not([data-bs-toggle])').forEach(function (link) {
+    link.addEventListener('click', function () {
+        const menu = document.getElementById('navbarCollapse');
+        if (menu && menu.classList.contains('show')) {
+            bootstrap.Collapse.getInstance(menu).hide();
         }
     });
-    
-    
-    // Back to top button
-    $(window).scroll(function () {
-        if ($(this).scrollTop() > 300) {
-            $('.back-to-top').addClass('show');
-        } else {
-            $('.back-to-top').removeClass('show');
-        }
-    });
-    $('.back-to-top').click(function () {
-        $('html, body').animate({scrollTop: 0}, 1500, 'easeInOutExpo');
-        return false;
+});
+
+
+// Stop an enquiry from being sent twice by a double tap
+document.querySelectorAll('form[data-netlify], form[name="form 1"], form[name="newsletter"]').forEach(function (form) {
+    const button = form.querySelector('button[type="submit"]');
+
+    form.addEventListener('submit', function () {
+        button.disabled = true;
     });
 
-
-    // Project and Testimonial carousel
-    $(".project-carousel, .testimonial-carousel").owlCarousel({
-        autoplay: true,
-        smartSpeed: 1000,
-        margin: 25,
-        loop: true,
-        center: true,
-        dots: false,
-        nav: true,
-        navText : [
-            '<i class="bi bi-chevron-left"></i>',
-            '<i class="bi bi-chevron-right"></i>'
-        ],
-        responsive: {
-			0:{
-                items:1
-            },
-            576:{
-                items:1
-            },
-            768:{
-                items:2
-            },
-            992:{
-                items:3
-            }
-        }
+    // Coming back with the browser's Back button must leave the form usable
+    window.addEventListener('pageshow', function () {
+        button.disabled = false;
     });
-
-    // Name the carousel arrows for screen readers
-    $('.owl-prev').removeAttr('role').attr('aria-label', 'Previous');
-    $('.owl-next').removeAttr('role').attr('aria-label', 'Next');
-
-})(jQuery);
-
-
-// FAQ: open the clicked answer, or close it if it is already open
-function toggleFaq(button) {
-    const answer = button.nextElementSibling;
-    const wasOpen = answer.style.display === 'block';
-
-    document.querySelectorAll('.faq-answer').forEach(function (item) {
-        const itemButton = item.previousElementSibling;
-        item.style.display = 'none';
-        itemButton.lastElementChild.textContent = '+';
-        itemButton.setAttribute('aria-expanded', 'false');
-    });
-
-    if (!wasOpen) {
-        answer.style.display = 'block';
-        button.lastElementChild.textContent = '–';
-        button.setAttribute('aria-expanded', 'true');
-    }
-}
-
+});
