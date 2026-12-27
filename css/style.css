@@ -846,6 +846,110 @@ iframe {
 }
 
 
+/*** Standalone page for ads ***/
+.sales-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: var(--header);
+}
+
+.sales-header img {
+    width: auto;
+    height: 34px;
+}
+
+.sales-header .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.sales-hero h2 {
+    color: var(--dark);
+}
+
+.sales-hero .form-card {
+    color: var(--text);
+}
+
+.hero-points {
+    margin: 28px 0 0;
+    padding: 0;
+    list-style: none;
+    font-weight: 600;
+    color: #FFFFFF;
+}
+
+.hero-points li {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.hero-points .icon {
+    margin-top: 3px;
+}
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 28px 48px;
+    margin: 0;
+    padding-left: 24px;
+}
+
+.steps li::marker {
+    font-weight: 700;
+    color: var(--primary-dark);
+}
+
+.sales-faq > * {
+    max-width: 800px;
+}
+
+.sales .service-card:hover,
+.sales .case-card:hover {
+    border-color: var(--line);
+}
+
+.sales .service-card:hover h3 {
+    color: var(--dark);
+}
+
+.sales-footer {
+    padding: 32px 0;
+}
+
+.sales-footer .container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 32px;
+}
+
+.sales-footer p {
+    margin: 0;
+}
+
+.sales-footer a + a {
+    margin-left: 12px;
+}
+
+@media (max-width: 991.98px) {
+    .sales-done {
+        padding-bottom: 0;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .sales-header .btn {
+        padding: 10px 12px;
+        font-size: .875rem;
+    }
+}
+
+
 /*** Back to top, and the call bar on phones ***/
 .back-to-top {
     position: fixed;
