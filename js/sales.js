@@ -41,4 +41,10 @@
             gtag('event', 'phone_click');
         });
     });
+
+    document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function (link) {
+        link.addEventListener('click', function () {
+            gtag('event', 'whatsapp_click');
+        });
+    });
 })();

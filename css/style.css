@@ -885,6 +885,17 @@ iframe {
     color: var(--text);
 }
 
+.wa-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.form-card .wa-button {
+    margin-top: 10px;
+}
+
 .hero-points {
     margin: 28px 0 0;
     padding: 0;
@@ -958,6 +969,13 @@ iframe {
     .sales-header .btn {
         padding: 10px 12px;
         font-size: .875rem;
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 359.98px) {
+    .sales-header img {
+        height: 24px;
     }
 }
 
@@ -998,7 +1016,7 @@ iframe {
     left: 0;
     z-index: 1000;
     display: flex;
-    gap: 10px;
+    gap: 8px;
     padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
     background: #FFFFFF;
     border-top: 1px solid var(--line);
@@ -1009,7 +1027,9 @@ iframe {
     flex: 1 1 auto;
     align-items: center;
     justify-content: center;
-    gap: 8px;
+    gap: 6px;
+    padding: 10px 8px;
+    font-size: .938rem;
     white-space: nowrap;
 }
 
