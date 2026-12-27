@@ -29,29 +29,15 @@
     // Back to top button
     $(window).scroll(function () {
         if ($(this).scrollTop() > 300) {
-            $('.back-to-top').fadeIn('slow');
+            $('.back-to-top').addClass('show');
         } else {
-            $('.back-to-top').fadeOut('slow');
+            $('.back-to-top').removeClass('show');
         }
     });
     $('.back-to-top').click(function () {
         $('html, body').animate({scrollTop: 0}, 1500, 'easeInOutExpo');
         return false;
     });
-
-
-    // Modal Video
-    var $videoSrc;
-    $('.btn-play').click(function () {
-        $videoSrc = $(this).data("src");
-    });
-    console.log($videoSrc);
-    $('#videoModal').on('shown.bs.modal', function (e) {
-        $("#video").attr('src', $videoSrc + "?autoplay=1&amp;modestbranding=1&amp;showinfo=0");
-    })
-    $('#videoModal').on('hide.bs.modal', function (e) {
-        $("#video").attr('src', $videoSrc);
-    })
 
 
     // Project and Testimonial carousel
@@ -82,6 +68,30 @@
             }
         }
     });
-    
+
+    // Name the carousel arrows for screen readers
+    $('.owl-prev').removeAttr('role').attr('aria-label', 'Previous');
+    $('.owl-next').removeAttr('role').attr('aria-label', 'Next');
+
 })(jQuery);
+
+
+// FAQ: open the clicked answer, or close it if it is already open
+function toggleFaq(button) {
+    const answer = button.nextElementSibling;
+    const wasOpen = answer.style.display === 'block';
+
+    document.querySelectorAll('.faq-answer').forEach(function (item) {
+        const itemButton = item.previousElementSibling;
+        item.style.display = 'none';
+        itemButton.lastElementChild.textContent = '+';
+        itemButton.setAttribute('aria-expanded', 'false');
+    });
+
+    if (!wasOpen) {
+        answer.style.display = 'block';
+        button.lastElementChild.textContent = '–';
+        button.setAttribute('aria-expanded', 'true');
+    }
+}
 
