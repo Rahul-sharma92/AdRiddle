@@ -494,6 +494,18 @@ a {
     margin: 0;
 }
 
+.help-card {
+    background: var(--tint);
+}
+
+.help-card .more {
+    margin-top: 12px;
+}
+
+.section-tint .help-card {
+    background: #FFFFFF;
+}
+
 .case-card {
     display: flex;
     flex-direction: column;
@@ -908,12 +920,12 @@ iframe {
     max-width: 800px;
 }
 
-.sales .service-card:hover,
+.sales .service-card:not(.help-card):hover,
 .sales .case-card:hover {
     border-color: var(--line);
 }
 
-.sales .service-card:hover h3 {
+.sales .service-card:not(.help-card):hover h3 {
     color: var(--dark);
 }
 
