@@ -7,6 +7,7 @@
             if (sessionStorage.getItem('salesLead')) {
                 sessionStorage.removeItem('salesLead');
                 gtag('event', 'generate_lead');
+                fbq('track', 'Lead');
             }
         } catch (error) {
             // Storage is blocked, so the lead is still saved but not counted here
@@ -39,12 +40,14 @@
     document.querySelectorAll('a[href^="tel:"]').forEach(function (link) {
         link.addEventListener('click', function () {
             gtag('event', 'phone_click');
+            fbq('track', 'Contact');
         });
     });
 
     document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function (link) {
         link.addEventListener('click', function () {
             gtag('event', 'whatsapp_click');
+            fbq('track', 'Contact');
         });
     });
 })();
